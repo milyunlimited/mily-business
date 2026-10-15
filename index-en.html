@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -343,8 +343,8 @@
             stroke-width: 1.75px;
         }
 
-        /* RESPONSYWNOŚĆ – Zwiększony próg (1340px) dla bezpieczeństwa długiego menu */
-        @media (max-width: 1340px) {
+        /* RESPONSIVE – navbar switches to the mobile menu at 1000px and below */
+        @media (max-width: 1000px) {
             .navbar {
                 padding: 0 24px;
                 height: 60px;
@@ -2133,19 +2133,18 @@
     color: var(--text-accent);
 }
 
-/* The panel itself */
+/* The panel itself — AWS-inspired layout: categories on the left, details on the right */
 .mega-panel {
     position: fixed;
-    top: 70px; /* matches navbar height */
+    top: 70px;
     left: 0;
     right: 0;
-    background: var(--bg-color);
-    border-bottom: 1px solid rgba(120,120,120,0.1);
-    box-shadow: 0 20px 48px rgba(0,0,0,0.08);
-    padding: 48px max(40px, calc((100vw - 1200px) / 2));
+    height: min(600px, calc(100vh - 70px - 16px));
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 40px;
+    grid-template-columns: 300px minmax(0, 1fr);
+    background: var(--bg-color);
+    border-bottom: 1px solid rgba(120,120,120,0.18);
+    box-shadow: 0 20px 48px rgba(0,0,0,0.10);
     z-index: 999;
     opacity: 0;
     transform: translateY(-8px);
@@ -2159,50 +2158,232 @@
     pointer-events: all;
 }
 
-/* Section inside mega panel */
-.mega-col h3 {
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 16px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(120,120,120,0.1);
-}
-
-.mega-col ul {
-    list-style: none;
+/* Left column: categories */
+.mega-side {
     display: flex;
     flex-direction: column;
     gap: 4px;
+    padding: 24px 16px;
+    overflow-y: auto;
+    border-right: 1px solid rgba(120,120,120,0.18);
 }
 
-.mega-col ul li a {
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-color);
-    padding: 7px 10px;
-    border-radius: 8px;
+.mega-cat {
     display: flex;
     align-items: center;
-    gap: 10px;
-    transition: background 0.15s ease, color 0.15s ease;
-    white-space: nowrap;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 8px;
+    background: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.mega-col ul li a:hover {
-    background: rgba(120,120,120,0.05);
-    color: var(--text-accent);
+.mega-cat:hover { background: var(--nav-hover-bg); }
+
+.mega-cat.active {
+    background: var(--btn-hover-bg);
+    color: var(--btn-hover-text);
 }
 
-.mega-col ul li a svg {
-    width: 15px;
-    height: 15px;
-    stroke-width: 1.75px;
-    color: var(--text-accent);
+.mega-cat svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2.25px;
     flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+.mega-cat.active svg { opacity: 1; }
+
+.mega-cat:focus-visible,
+.mega-close:focus-visible,
+.mega-item:focus-visible,
+.mega-promo:focus-visible,
+.mega-hub:focus-visible,
+.mega-browse:focus-visible {
+    outline: 2px solid var(--text-accent);
+    outline-offset: 2px;
+}
+
+/* Right part: category details + cards */
+.mega-main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 36px 72px 28px 64px;
+}
+
+.mega-close {
+    position: absolute;
+    top: 22px;
+    right: 26px;
+    display: flex;
+    padding: 6px;
+    border: none;
+    background: none;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+.mega-close:hover { color: var(--text-accent); }
+.mega-close svg { width: 24px; height: 24px; stroke-width: 1.75px; }
+
+.mega-panes {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+.mega-pane { display: none; }
+.mega-pane.active {
+    display: block;
+    animation: megaPaneIn 0.18s ease;
+}
+@keyframes megaPaneIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.mega-pane-title {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.2px;
+    color: var(--text-color);
+    margin-bottom: 8px;
+}
+
+.mega-pane-desc {
+    max-width: 640px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+}
+
+.mega-hub {
+    display: inline-block;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-color);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 1px;
+    margin-bottom: 32px;
+    transition: color 0.2s ease;
+}
+.mega-hub:hover { color: var(--text-accent); }
+
+.mega-items {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 40px;
+}
+
+.mega-item {
+    display: block;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.mega-item-title {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-color);
+    transition: color 0.15s ease;
+}
+
+.mega-item-desc {
+    display: block;
+    margin-top: 4px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--text-muted);
+}
+
+.mega-item:hover .mega-item-title {
+    color: var(--text-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.mega-browse {
+    align-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+.mega-browse svg {
+    width: 17px;
+    height: 17px;
+    stroke-width: 2px;
+    transition: transform 0.2s ease;
+}
+.mega-browse:hover { color: var(--text-accent); }
+.mega-browse:hover svg { transform: translateX(3px); }
+
+/* Cards at the bottom */
+.mega-promos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding-top: 20px;
+}
+
+.mega-promo {
+    display: flex;
+    align-items: stretch;
+    border-radius: 10px;
+    overflow: hidden;
+    text-decoration: none;
+    background: var(--mega-card-bg, rgba(120,120,140,0.10));
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.mega-promo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.mega-promo-art {
+    width: 96px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background: linear-gradient(135deg, #818cf8 0%, #c084fc 55%, #f9a8d4 100%);
+}
+.mega-promo-art svg { width: 30px; height: 30px; stroke-width: 1.5px; }
+
+.mega-promo-body { padding: 16px 20px; }
+.mega-promo-title {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-color);
+}
+.mega-promo-desc {
+    display: block;
+    margin-top: 4px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--text-muted);
 }
 
 /* Backdrop overlay */
@@ -2220,6 +2401,18 @@
 .mega-backdrop.visible {
     opacity: 1;
     pointer-events: all;
+}
+
+/* Mega menu on narrower desktop screens (1001–1200px) */
+@media (min-width: 1001px) and (max-width: 1200px) {
+    .mega-panel { grid-template-columns: 250px minmax(0, 1fr); }
+    .mega-main { padding: 32px 48px 24px 40px; }
+    .mega-items { gap: 24px 32px; }
+    .mega-promo-art { width: 72px; }
+    .mega-promo-body { padding: 14px 16px; }
+}
+@media (min-width: 1001px) and (max-width: 1100px) {
+    .mega-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Hide mega menu on mobile */
@@ -2321,9 +2514,206 @@
     flex-shrink: 0;
 }
 
+
+/* ═══════════════════════════════════════════════════════
+   DESKTOP NAVBAR — structure inspired by AWS
+   (top bar + main navbar; only > 1000px)
+═══════════════════════════════════════════════════════ */
+:root {
+    --topbar-h: 40px;
+    --nav-h: 70px;
+    --banner-off: 0px;
+}
+body.has-lang-banner { --banner-off: var(--banner-h, 40px); }
+
+:root[data-theme="light"] {
+    --topbar-bg: #171717;
+    --topbar-border: transparent;
+    --navbar-border: rgba(0, 0, 0, 0.10);
+    --mega-card-bg: #f3f2f7;
+}
+:root[data-theme="dark"] {
+    --topbar-bg: #1a1a1a;
+    --topbar-border: rgba(255, 255, 255, 0.08);
+    --navbar-border: rgba(255, 255, 255, 0.10);
+    --mega-card-bg: #1c1c22;
+}
+
+.topbar { display: none; }
+
+@media (min-width: 1001px) {
+
+    /* ── Top bar ── */
+    .topbar {
+        display: flex;
+        position: fixed;
+        top: var(--banner-off);
+        left: 0;
+        right: 0;
+        height: var(--topbar-h);
+        align-items: center;
+        justify-content: flex-end;
+        gap: 28px;
+        padding: 0 40px;
+        background-color: var(--topbar-bg);
+        border-bottom: 1px solid var(--topbar-border);
+        color: #f5f5f5;
+        font-size: 13px;
+        z-index: 1001;
+    }
+
+    .topbar svg {
+        width: 15px;
+        height: 15px;
+        stroke-width: 1.75px;
+        flex-shrink: 0;
+    }
+
+    .topbar-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: none;
+        border: none;
+        padding: 0;
+        font: inherit;
+        font-weight: 500;
+        color: #f5f5f5;
+        text-decoration: none;
+        cursor: pointer;
+        transition: color 0.2s ease;
+    }
+    .topbar-link:hover { color: #a5b4fc; }
+
+    /* Language switch Polski | English */
+    .lang-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .lang-opt {
+        padding: 3px 11px;
+        border-radius: 14px;
+        font-weight: 500;
+        color: #f5f5f5;
+        text-decoration: none;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    a.lang-opt:hover { border-color: #a5b4fc; color: #a5b4fc; }
+    .lang-opt.active {
+        background: #f5f5f5;
+        border-color: #f5f5f5;
+        color: #171717;
+        cursor: default;
+    }
+
+    /* ── Main navbar: solid background instead of transparent ── */
+    body .navbar,
+    body.has-lang-banner .navbar {
+        top: calc(var(--banner-off) + var(--topbar-h));
+        height: var(--nav-h);
+        justify-content: flex-start;
+        background-color: var(--bg-color);
+        border-bottom: 1px solid var(--navbar-border);
+        transition: background-color 0.3s ease, top 0.2s ease;
+    }
+    .topbar { transition: top 0.2s ease; }
+
+    /* Links on the left, right after the logo, with a vertical separator */
+    .nav-links {
+        position: relative;
+        height: 100%;
+        gap: 4px;
+        margin-left: 28px;
+        padding-left: 28px;
+    }
+    .nav-links::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        height: 28px;
+        width: 1px;
+        transform: translateY(-50%);
+        background: var(--navbar-border);
+    }
+    .nav-links li { height: 100%; display: flex; align-items: stretch; }
+    .nav-links a {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        padding: 0 14px;
+        font-size: clamp(14px, 1.05vw, 15px);
+    }
+    /* Active/hover line on the bottom edge of the navbar */
+    .nav-links a::after { left: 14px; }
+    .nav-links a:hover::after,
+    .nav-links li.has-mega.open > a::after { width: calc(100% - 28px); }
+    .nav-links li.has-mega.open > a { color: var(--text-accent); }
+
+    /* Right side: Sign in + Collaboration */
+    .nav-right-zone {
+        margin-left: auto;
+        gap: 24px;
+    }
+    .nav-signin {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-color);
+        text-decoration: none;
+        white-space: nowrap;
+        transition: color 0.2s ease;
+    }
+    .nav-signin:hover { color: var(--text-accent); }
+
+    .btn-cta {
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        white-space: nowrap;
+        padding: 10px 22px;
+        border-radius: 24px;
+        border: 1px solid var(--btn-hover-bg);
+        background-color: var(--btn-hover-bg);
+        color: var(--btn-hover-text);
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-cta:hover {
+        background-color: var(--text-accent);
+        border-color: var(--text-accent);
+        color: var(--bg-color);
+    }
+
+    /* Mega menu panels start below the navbar */
+    body { --mega-top: calc(var(--banner-off) + var(--topbar-h) + var(--nav-h)); }
+    .mega-panel {
+        top: var(--mega-top);
+        height: min(600px, calc(100vh - var(--mega-top) - 16px));
+    }
+    .mega-backdrop { top: var(--mega-top); }
+
+    /* Hero accounts for the height of all bars */
+    .hero-section {
+        padding-top: calc(var(--banner-off) + var(--topbar-h) + var(--nav-h));
+    }
+}
     </style>
 </head>
 <body>
+
+    <!-- TOP BAR (desktop) -->
+    <div class="topbar" id="topbar">
+        <div class="lang-switch" role="group" aria-label="Website language">
+            <i data-lucide="globe"></i>
+            <a class="lang-opt" href="index.html" hreflang="pl" lang="pl">Polski</a>
+            <span class="lang-opt active" aria-current="true">English</span>
+        </div>
+        <a href="#contact" class="topbar-link"><i data-lucide="mail"></i>Contact</a>
+        <button class="topbar-link" id="theme-toggle" aria-label="Change theme">
+            <i data-lucide="sun"></i><span>Theme</span>
+        </button>
+    </div>
 
     <nav class="navbar">
         <div class="nav-logo">
@@ -2331,76 +2721,272 @@
         </div>
 
         <ul class="nav-links">
-            <li class="has-mega" data-mega="mega-main">
-                <a href="#capabilities">
-                    Menu
+            <li class="has-mega" data-mega="mega-services">
+                <a href="#capabilities" aria-haspopup="true" aria-expanded="false">
+                    Services
                     <i data-lucide="chevron-down" class="chevron"></i>
                 </a>
             </li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li class="has-mega" data-mega="mega-solutions">
+                <a href="#approach" aria-haspopup="true" aria-expanded="false">
+                    Solutions
+                    <i data-lucide="chevron-down" class="chevron"></i>
+                </a>
+            </li>
         </ul>
-
-        <!-- MEGA PANEL -->
-        <div class="mega-panel" id="mega-main" role="navigation" aria-label="Main navigation">
-
-            <div class="mega-col">
-                <h3>Capabilities</h3>
-                <ul>
-                    <li><a href="#capabilities"><i data-lucide="monitor"></i>Software Engineering</a></li>
-                    <li><a href="#capabilities"><i data-lucide="circuit-board"></i>Electronics Engineering</a></li>
-                    <li><a href="#capabilities"><i data-lucide="wrench"></i>Industrial Maintenance</a></li>
-                    <li><a href="#capabilities"><i data-lucide="package"></i>Warehouse &amp; Inventory</a></li>
-                </ul>
+        <!-- MEGA PANEL: SERVICES -->
+        <div class="mega-panel" id="mega-services" role="navigation" aria-label="Services">
+            <div class="mega-side" role="tablist" aria-orientation="vertical">
+            <button type="button" class="mega-cat active" role="tab" aria-selected="true" data-cat="svc-software">Software &amp; Data <i data-lucide="chevron-right"></i></button>
+            <button type="button" class="mega-cat" role="tab" aria-selected="false" data-cat="svc-electronics">Electronics <i data-lucide="chevron-right"></i></button>
+            <button type="button" class="mega-cat" role="tab" aria-selected="false" data-cat="svc-industrial">Maintenance &amp; Automation <i data-lucide="chevron-right"></i></button>
+            <button type="button" class="mega-cat" role="tab" aria-selected="false" data-cat="svc-warehouse">Warehouse &amp; Processes <i data-lucide="chevron-right"></i></button>
             </div>
-
-            <div class="mega-col">
-                <h3>More Capabilities</h3>
-                <ul>
-                    <li><a href="#capabilities"><i data-lucide="database"></i>Database Engineering</a></li>
-                    <li><a href="#capabilities"><i data-lucide="git-branch"></i>Process Optimization</a></li>
-                    <li><a href="#capabilities"><i data-lucide="cpu"></i>Automation &amp; Robotics</a></li>
-                </ul>
+            <div class="mega-main">
+                <button type="button" class="mega-close" aria-label="Close menu"><i data-lucide="x"></i></button>
+                <div class="mega-panes">
+            <div class="mega-pane active" id="svc-software" role="tabpanel">
+                <h3 class="mega-pane-title">Software &amp; Data</h3>
+                <p class="mega-pane-desc">Internal systems, applications and well-organized data tailored to business workflows.</p>
+                <a class="mega-hub" href="#capabilities">Go to Capabilities</a>
+                <div class="mega-items">
+                    <a class="mega-item" href="#capabilities">
+                        <span class="mega-item-title">Software Engineering</span>
+                        <span class="mega-item-desc">Internal systems, web applications, dashboards and engineering tools.</span>
+                    </a>
+                    <a class="mega-item" href="#capabilities">
+                        <span class="mega-item-title">Database Engineering</span>
+                        <span class="mega-item-desc">Design and maintenance of databases, migration and system optimization.</span>
+                    </a>
+                    <a class="mega-browse" href="#capabilities">Browse all capabilities <i data-lucide="arrow-right"></i></a>
+                </div>
             </div>
-
-            <div class="mega-col">
-                <h3>Experience &amp; Approach</h3>
-                <ul>
-                    <li><a href="#approach"><i data-lucide="lightbulb"></i>Engineering Approach</a></li>
-                    <li><a href="#approach"><i data-lucide="layout-grid"></i>Areas of Expertise</a></li>
-                    <li><a href="#approach"><i data-lucide="factory"></i>Industries</a></li>
-                    <li><a href="#experience"><i data-lucide="briefcase"></i>Engineering Experience</a></li>
-                </ul>
+            <div class="mega-pane" id="svc-electronics" role="tabpanel">
+                <h3 class="mega-pane-title">Electronics</h3>
+                <p class="mega-pane-desc">From diagnostics and repair to PCB design, prototyping and embedded systems.</p>
+                <a class="mega-hub" href="#capabilities">Go to Capabilities</a>
+                <div class="mega-items">
+                    <a class="mega-item" href="#capabilities">
+                        <span class="mega-item-title">Electronic Diagnostics</span>
+                        <span class="mega-item-desc">Finding and fixing faults in electronic equipment.</span>
+                    </a>
+                    <a class="mega-item" href="#capabilities">
+                        <span class="mega-item-title">PCB Design</span>
+                        <span class="mega-item-desc">Printed circuit board design and prototyping.</span>
+                    </a>
+                    <a class="mega-item" href="#capabilities">
+                        <span class="mega-item-title">Hardware Maintenance</span>
+                        <span class="mega-item-desc">Repairs and technical support for electronic devices.</span>
+                    </a>
+                    <a class="mega-item" href="#capabilities">
+                        <span class="mega-item-title">Embedded Systems</span>
+                        <span class="mega-item-desc">Design and prototyping of embedded solutions.</span>
+                    </a>
+                    <a class="mega-item" href="#experience">
+                        <span class="mega-item-title">Reverse Engineering</span>
+                        <span class="mega-item-desc">Recreating and servicing legacy electronics.</span>
+                    </a>
+                    <a class="mega-browse" href="#capabilities">Browse all capabilities <i data-lucide="arrow-right"></i></a>
+                </div>
             </div>
-
-            <div class="mega-col">
-                <h3>About &amp; Contact</h3>
-                <ul>
-                    <li><a href="#about"><i data-lucide="user"></i>About me</a></li>
-                    <li><a href="#contact"><i data-lucide="mail"></i>Get in Touch</a></li>
-                </ul>
+            <div class="mega-pane" id="svc-industrial" role="tabpanel">
+                <h3 class="mega-pane-title">Maintenance &amp; Automation</h3>
+                <p class="mega-pane-desc">Servicing, reliability and automation of industrial equipment and systems.</p>
+                <a class="mega-hub" href="#capabilities">Go to Capabilities</a>
+                <div class="mega-items">
+                    <a class="mega-item" href="#capabilities">
+                        <span class="mega-item-title">Industrial Maintenance</span>
+                        <span class="mega-item-desc">Servicing, diagnostics and reliability improvements for equipment.</span>
+                    </a>
+                    <a class="mega-item" href="#capabilities">
+                        <span class="mega-item-title">Automation &amp; Robotics</span>
+                        <span class="mega-item-desc">Automation systems, industrial electronics and robotic solutions.</span>
+                    </a>
+                    <a class="mega-item" href="#experience">
+                        <span class="mega-item-title">Controller Testing</span>
+                        <span class="mega-item-desc">Testing and verification of industrial controllers.</span>
+                    </a>
+                    <a class="mega-browse" href="#capabilities">Browse all capabilities <i data-lucide="arrow-right"></i></a>
+                </div>
             </div>
+            <div class="mega-pane" id="svc-warehouse" role="tabpanel">
+                <h3 class="mega-pane-title">Warehouse &amp; Processes</h3>
+                <p class="mega-pane-desc">Organized inventory and less repetitive work through software and automation.</p>
+                <a class="mega-hub" href="#capabilities">Go to Capabilities</a>
+                <div class="mega-items">
+                    <a class="mega-item" href="#capabilities">
+                        <span class="mega-item-title">Warehouse &amp; Inventory Management</span>
+                        <span class="mega-item-desc">Inventory organization, digital stock management and workflow improvements.</span>
+                    </a>
+                    <a class="mega-item" href="#capabilities">
+                        <span class="mega-item-title">Process Optimization</span>
+                        <span class="mega-item-desc">Improving internal workflows with software, automation and engineering.</span>
+                    </a>
+                    <a class="mega-browse" href="#capabilities">Browse all capabilities <i data-lucide="arrow-right"></i></a>
+                </div>
+            </div>
+                </div>
+                <div class="mega-promos">
+                <a class="mega-promo" href="#experience">
+                    <span class="mega-promo-art"><i data-lucide="briefcase"></i></span>
+                    <span class="mega-promo-body">
+                        <span class="mega-promo-title">Experience</span>
+                        <span class="mega-promo-desc">Hands-on work across warehouse operations, diagnostics and industrial systems.</span>
+                    </span>
+                </a>
+                <a class="mega-promo" href="#contact">
+                    <span class="mega-promo-art"><i data-lucide="mail"></i></span>
+                    <span class="mega-promo-body">
+                        <span class="mega-promo-title">Get in Touch</span>
+                        <span class="mega-promo-desc">Describe your project. I respond within 24 business hours.</span>
+                    </span>
+                </a>
+                </div>
+            </div>
+        </div>
 
+        <!-- MEGA PANEL: SOLUTIONS -->
+        <div class="mega-panel" id="mega-solutions" role="navigation" aria-label="Solutions">
+            <div class="mega-side" role="tablist" aria-orientation="vertical">
+            <button type="button" class="mega-cat active" role="tab" aria-selected="true" data-cat="sol-approach">Engineering Approach <i data-lucide="chevron-right"></i></button>
+            <button type="button" class="mega-cat" role="tab" aria-selected="false" data-cat="sol-industries">Industries <i data-lucide="chevron-right"></i></button>
+            <button type="button" class="mega-cat" role="tab" aria-selected="false" data-cat="sol-experience">Experience <i data-lucide="chevron-right"></i></button>
+            <button type="button" class="mega-cat" role="tab" aria-selected="false" data-cat="sol-about">About &amp; Contact <i data-lucide="chevron-right"></i></button>
+            </div>
+            <div class="mega-main">
+                <button type="button" class="mega-close" aria-label="Close menu"><i data-lucide="x"></i></button>
+                <div class="mega-panes">
+            <div class="mega-pane active" id="sol-approach" role="tabpanel">
+                <h3 class="mega-pane-title">Engineering Approach</h3>
+                <p class="mega-pane-desc">Reliable, maintainable solutions focused on long-term value.</p>
+                <a class="mega-hub" href="#approach">Go to Approach</a>
+                <div class="mega-items">
+                    <a class="mega-item" href="#approach">
+                        <span class="mega-item-title">Engineering Approach</span>
+                        <span class="mega-item-desc">How I combine software, electronics and hands-on experience.</span>
+                    </a>
+                    <a class="mega-item" href="#approach">
+                        <span class="mega-item-title">Areas of Expertise</span>
+                        <span class="mega-item-desc">The full range of areas I work in.</span>
+                    </a>
+                    <a class="mega-item" href="#approach">
+                        <span class="mega-item-title">Engineering Support</span>
+                        <span class="mega-item-desc">Practical technical help with your project.</span>
+                    </a>
+                    <a class="mega-item" href="#approach">
+                        <span class="mega-item-title">Technical Documentation</span>
+                        <span class="mega-item-desc">Solutions documented so they are easy to maintain.</span>
+                    </a>
+                    <a class="mega-browse" href="#approach">Explore the approach <i data-lucide="arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="mega-pane" id="sol-industries" role="tabpanel">
+                <h3 class="mega-pane-title">Industries</h3>
+                <p class="mega-pane-desc">Areas where these skills can be applied.</p>
+                <a class="mega-hub" href="#approach">Go to Industries</a>
+                <div class="mega-items">
+                    <a class="mega-item" href="#approach">
+                        <span class="mega-item-title">Manufacturing</span>
+                        <span class="mega-item-desc">Maintenance, diagnostics and automation in production environments.</span>
+                    </a>
+                    <a class="mega-item" href="#approach">
+                        <span class="mega-item-title">Warehousing &amp; Logistics</span>
+                        <span class="mega-item-desc">Digital inventory management and streamlined operations.</span>
+                    </a>
+                    <a class="mega-item" href="#approach">
+                        <span class="mega-item-title">Engineering</span>
+                        <span class="mega-item-desc">Technical support and tooling for engineering teams.</span>
+                    </a>
+                    <a class="mega-item" href="#approach">
+                        <span class="mega-item-title">Small Business</span>
+                        <span class="mega-item-desc">Practical systems and tools sized for your business.</span>
+                    </a>
+                    <a class="mega-item" href="#approach">
+                        <span class="mega-item-title">Industrial Services</span>
+                        <span class="mega-item-desc">Servicing and technical support for equipment.</span>
+                    </a>
+                    <a class="mega-item" href="#approach">
+                        <span class="mega-item-title">Electronics</span>
+                        <span class="mega-item-desc">Diagnostics, design and hardware servicing.</span>
+                    </a>
+                    <a class="mega-browse" href="#approach">Browse all industries <i data-lucide="arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="mega-pane" id="sol-experience" role="tabpanel">
+                <h3 class="mega-pane-title">Experience</h3>
+                <p class="mega-pane-desc">Hands-on work across warehouse operations, hardware and industrial systems, with a focus on legacy environments.</p>
+                <a class="mega-hub" href="#experience">Go to Experience</a>
+                <div class="mega-items">
+                    <a class="mega-item" href="#experience">
+                        <span class="mega-item-title">Warehouse Management</span>
+                        <span class="mega-item-desc">Warehouse operations and inventory organization.</span>
+                    </a>
+                    <a class="mega-item" href="#experience">
+                        <span class="mega-item-title">Database Maintenance</span>
+                        <span class="mega-item-desc">Ongoing care of databases.</span>
+                    </a>
+                    <a class="mega-item" href="#experience">
+                        <span class="mega-item-title">Diagnostics</span>
+                        <span class="mega-item-desc">Diagnostics of hardware and industrial systems.</span>
+                    </a>
+                    <a class="mega-item" href="#experience">
+                        <span class="mega-item-title">PCB Design</span>
+                        <span class="mega-item-desc">Printed circuit board design.</span>
+                    </a>
+                    <a class="mega-item" href="#experience">
+                        <span class="mega-item-title">Controller Testing</span>
+                        <span class="mega-item-desc">Testing and verification of industrial controllers.</span>
+                    </a>
+                    <a class="mega-item" href="#experience">
+                        <span class="mega-item-title">Reverse Engineering</span>
+                        <span class="mega-item-desc">Working with legacy electronics.</span>
+                    </a>
+                    <a class="mega-browse" href="#experience">Explore experience <i data-lucide="arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="mega-pane" id="sol-about" role="tabpanel">
+                <h3 class="mega-pane-title">About &amp; Contact</h3>
+                <p class="mega-pane-desc">Get to know the creator of Mily Unlimited and tell me how I can help.</p>
+                <a class="mega-hub" href="#about">Go to About</a>
+                <div class="mega-items">
+                    <a class="mega-item" href="#about">
+                        <span class="mega-item-title">About me</span>
+                        <span class="mega-item-desc">I combine software engineering, electronics and hands-on technical experience.</span>
+                    </a>
+                    <a class="mega-item" href="#contact">
+                        <span class="mega-item-title">Get in Touch</span>
+                        <span class="mega-item-desc">I respond to all enquiries within 24 business hours.</span>
+                    </a>
+                    <a class="mega-browse" href="#contact">Go to Contact <i data-lucide="arrow-right"></i></a>
+                </div>
+            </div>
+                </div>
+                <div class="mega-promos">
+                <a class="mega-promo" href="#about">
+                    <span class="mega-promo-art"><i data-lucide="user"></i></span>
+                    <span class="mega-promo-body">
+                        <span class="mega-promo-title">About me</span>
+                        <span class="mega-promo-desc">Get to know the creator of Mily Unlimited and how I work.</span>
+                    </span>
+                </a>
+                <a class="mega-promo" href="#contact">
+                    <span class="mega-promo-art"><i data-lucide="mail"></i></span>
+                    <span class="mega-promo-body">
+                        <span class="mega-promo-title">Get in Touch</span>
+                        <span class="mega-promo-desc">Describe your project. I respond within 24 business hours.</span>
+                    </span>
+                </a>
+                </div>
+            </div>
         </div>
         <div class="mega-backdrop" id="mega-backdrop"></div>
 
         <div class="nav-right-zone">
-            <a href="#contact" class="btn-sales">Contact</a>
-            <div class="nav-actions">
-                <button class="nav-icon-btn" id="lang-toggle" aria-label="Language" onclick="window.location.href='index.html'">
-                    <i data-lucide="globe"></i>
-                </button>
-                <button class="nav-icon-btn" id="theme-toggle" aria-label="Change theme">
-                    <i data-lucide="sun"></i>
-                </button>
-                <a href="https://synos.web.app" class="nav-icon-btn" aria-label="Account">
-                    <i data-lucide="user"></i>
-                </a>
-
-            </div>
+            <a href="https://synos.web.app" class="nav-signin">Sign in</a>
+            <a href="#contact" class="btn-cta">Collaboration</a>
         </div>
 
-        <button class="menu-toggle" aria-label="Otwórz menu">
+        <button class="menu-toggle" aria-label="Open menu">
             <span></span>
             <span></span>
             <span></span>
@@ -2409,7 +2995,7 @@
 
     <div class="mobile-overlay" id="mobile-overlay"></div>
     <div class="mobile-menu">
-        <button class="menu-close" aria-label="Zamknij menu">
+        <button class="menu-close" aria-label="Close menu">
             <i data-lucide="x"></i>
         </button>
         
@@ -2729,8 +3315,8 @@
             const newTheme = currentTheme === 'light' ? 'dark' : 'light';
             htmlEl.setAttribute('data-theme', newTheme);
             const iconName = newTheme === 'dark' ? 'moon' : 'sun';
-            if (themeToggle) themeToggle.innerHTML = `<i data-lucide="${iconName}"></i>`;
-            if (mobileThemeToggle) mobileThemeToggle.innerHTML = `<i data-lucide="${iconName}"></i> Zmień motyw`;
+            if (themeToggle) themeToggle.innerHTML = `<i data-lucide="${iconName}"></i><span>Theme</span>`;
+            if (mobileThemeToggle) mobileThemeToggle.innerHTML = `<i data-lucide="${iconName}"></i> Change theme`;
             lucide.createIcons();
         }
 
@@ -2769,7 +3355,11 @@
 
         function closeAllMega() {
             document.querySelectorAll('.mega-panel.visible').forEach(p => p.classList.remove('visible'));
-            megaTriggers.forEach(t => t.classList.remove('open'));
+            megaTriggers.forEach(t => {
+                t.classList.remove('open');
+                const a = t.querySelector('a');
+                if (a) a.setAttribute('aria-expanded', 'false');
+            });
             if (megaBackdrop) megaBackdrop.classList.remove('visible');
         }
 
@@ -2785,6 +3375,8 @@
                 if (!isOpen) {
                     panel.classList.add('visible');
                     trigger.classList.add('open');
+                    const a = trigger.querySelector('a');
+                    if (a) a.setAttribute('aria-expanded', 'true');
                     if (megaBackdrop) megaBackdrop.classList.add('visible');
                 }
             });
@@ -2801,6 +3393,34 @@
         document.querySelectorAll('.mega-panel a').forEach(a => {
             a.addEventListener('click', closeAllMega);
         });
+
+        // ── Desktop/mobile mode change (1000px breakpoint): close any open menu ──
+        const desktopMQ = window.matchMedia('(min-width: 1001px)');
+        const onModeChange = () => { closeMobileMenu(); closeAllMega(); };
+        if (desktopMQ.addEventListener) desktopMQ.addEventListener('change', onModeChange);
+        else if (desktopMQ.addListener) desktopMQ.addListener(onModeChange);
+
+        // ── Mega menu: category switching + closing ─────────────────────
+        document.querySelectorAll('.mega-cat').forEach(btn => {
+            const activate = () => {
+                const panel = btn.closest('.mega-panel');
+                panel.querySelectorAll('.mega-cat').forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-selected', 'false');
+                });
+                panel.querySelectorAll('.mega-pane').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                btn.setAttribute('aria-selected', 'true');
+                const target = document.getElementById(btn.dataset.cat);
+                if (target) target.classList.add('active');
+            };
+            btn.addEventListener('mouseenter', activate);
+            btn.addEventListener('focus', activate);
+            btn.addEventListener('click', activate);
+        });
+
+        document.querySelectorAll('.mega-close').forEach(b => b.addEventListener('click', closeAllMega));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllMega(); });
 
         // ── Mobile accordion ──────────────────────────────────────────────────
         document.querySelectorAll('.mobile-mega-trigger').forEach(btn => {
