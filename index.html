@@ -6,9 +6,7 @@
     <title>Mily Unlimited Dla Biznesu</title>
 	  <meta name="description" content="Portfolio Miłosza Boguniewicza - Tworzę oprogramowanie, rozwiązania elektroniczne i systemy wspierające codzienną pracę. Poznaj moje doświadczenie oraz możliwości współpracy.">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="i/style/f.css">
     <!--
     <script src="https://unpkg.com/lucide@latest"></script>
     -->
@@ -56,7 +54,7 @@
         }
 
         body {
-            font-family: 'Ubuntu', sans-serif;
+            font-family: 'Inter', sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
             transition: background-color 0.3s ease, color 0.3s ease;
@@ -2760,6 +2758,176 @@ body.has-lang-banner { --banner-off: var(--banner-h, 40px); }
         padding-top: calc(var(--banner-off) + var(--topbar-h) + var(--nav-h));
     }
 }
+
+        /* ── BOTTOM SHEET: FORMULARZ WSPÓŁPRACY ─────────────────────────────── */
+        :root {
+            --sheet-height: 80vh;
+            --sheet-pad-x: clamp(20px, 5vw, 56px);
+            --sheet-content-w: 720px;
+            --sheet-border: rgba(128, 128, 128, 0.25);
+        }
+        @supports (height: 1dvh) { :root { --sheet-height: 80dvh; } }
+
+        html.sheet-open .scroll-container { overflow: hidden; }
+
+        .sheet-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(0, 0, 0, 0.5);
+            -webkit-backdrop-filter: blur(3px);
+            backdrop-filter: blur(3px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0s linear 0.4s;
+        }
+        .sheet-overlay.open {
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.3s ease, visibility 0s;
+        }
+
+        .sheet {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 3001;
+            height: var(--sheet-height);
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border-radius: 20px 20px 0 0;
+            border-top: 1px solid var(--sheet-border);
+            box-shadow: 0 -12px 48px rgba(0, 0, 0, 0.25);
+            transform: translateY(105%);
+            visibility: hidden;
+            transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0.4s;
+            will-change: transform;
+        }
+        .sheet.open {
+            transform: translateY(0);
+            visibility: visible;
+            transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s;
+        }
+        .sheet.dragging { transition: none; }
+
+        /* Uchwyt + przycisk zamknięcia (strefa przeciągania) */
+        .sheet-top {
+            position: relative;
+            flex-shrink: 0;
+            padding: 12px var(--sheet-pad-x) 0;
+            touch-action: none;
+            cursor: grab;
+        }
+        .sheet-handle {
+            display: block;
+            width: 44px;
+            height: 5px;
+            margin: 0 auto;
+            border-radius: 3px;
+            background: var(--sheet-border);
+        }
+        .sheet-close {
+            position: absolute;
+            top: 14px;
+            right: clamp(12px, 3vw, 32px);
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: 1px solid transparent;
+            border-radius: 50%;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .sheet-close:hover { background-color: var(--nav-hover-bg); color: var(--text-accent); }
+        .sheet-close:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 2px; }
+        .sheet-close svg { width: 20px; height: 20px; stroke-width: 1.75px; }
+
+        /* Przewijana treść */
+        .sheet-scroll {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            padding: 24px var(--sheet-pad-x) calc(40px + env(safe-area-inset-bottom, 0px));
+        }
+        .sheet-content {
+            max-width: var(--sheet-content-w);
+            margin: 0 auto;
+        }
+
+        /* Nagłówek */
+        .sheet-header { margin-bottom: clamp(20px, 3vw, 32px); padding-right: 40px; }
+        .sheet-eyebrow {
+            display: inline-block;
+            margin-bottom: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-accent);
+        }
+        .sheet-title {
+            font-size: clamp(24px, 3.2vw, 34px);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+        }
+        .sheet-subtitle {
+            font-size: clamp(14px, 1.1vw, 16px);
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        /* Miejsce na Tally */
+        .sheet-form-slot { width: 100%; min-height: 320px; }
+        .sheet-form-slot iframe { display: block; width: 100%; border: 0; }
+        .sheet-form-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 320px;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+            border: 1.5px dashed var(--sheet-border);
+            border-radius: 14px;
+        }
+        .sheet-form-slot iframe ~ .sheet-form-placeholder,
+        .sheet-form-slot:has(iframe) .sheet-form-placeholder { display: none; }
+
+        /* Tekst pod formularzem */
+        .sheet-legal {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--sheet-border);
+            font-size: 12.5px;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+        .sheet-legal a {
+            color: var(--text-accent);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .sheet-legal a:hover { text-decoration: none; }
+
+        @media (max-width: 600px) {
+            .sheet { border-radius: 16px 16px 0 0; }
+            .sheet-scroll { padding-top: 20px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .sheet, .sheet.open, .sheet-overlay, .sheet-overlay.open { transition: none; }
+        }
     </style>
 </head>
 <body>
@@ -3304,9 +3472,9 @@ body.has-lang-banner { --banner-off: var(--banner-h, 40px); }
         <h2 class="simple-contact-title">Porozmawiajmy <br><span>o Twoim projekcie.</span></h2>
         <p class="simple-contact-subtitle">Masz projekt? Napisz bezpośrednio — odpowiadam na wszystkie zapytania w ciągu 24 godzin roboczych.</p>
         <div class="contact-links">
-            <a href="mailto:hello@milyunlimited.eu" class="contact-link-item">
+            <a class="btn-cta">
                 <i data-lucide="mail"></i>
-                hello@milyunlimited.eu
+                Współpraca
             </a>
         </div>
     </div>
@@ -3321,7 +3489,7 @@ body.has-lang-banner { --banner-off: var(--banner-h, 40px); }
 
             <!-- Brand -->
             <div class="footer-brand-col">
-                <div class="footer-logo">Mily Unlimited<span>.</span></div>
+                <div class="footer-logo"><img src="i/images/logo.png" width="300px" alt="Mily Unlimited"></div>
                 <p class="footer-brand-desc">
                     Praktyczna inżynieria w zakresie oprogramowania, elektroniki, utrzymania przemysłowego i transformacji cyfrowej.
                 </p>
@@ -3372,13 +3540,53 @@ body.has-lang-banner { --banner-off: var(--banner-h, 40px); }
             </div>
             <div class="footer-legal-links">
                 <a href="privacy-policy.html">Polityka prywatności</a>
-                <a href="terms.html">Warunki usługi</a>
+                <a href="terms-pl.html">Warunki usługi</a>
             </div>
         </div>
 
     </div>
 </footer>
 </main>
+
+    <!-- ══ BOTTOM SHEET: FORMULARZ WSPÓŁPRACY ══════════════════════════════ -->
+    <div class="sheet-overlay" id="contact-overlay"></div>
+    <div class="sheet" id="contact-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
+        <div class="sheet-top" id="sheet-drag-zone">
+            <span class="sheet-handle" aria-hidden="true"></span>
+            <button type="button" class="sheet-close" id="sheet-close" aria-label="Zamknij formularz">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <div class="sheet-scroll">
+            <div class="sheet-content">
+
+                <!-- NAGŁÓWEK-->
+                <header class="sheet-header">
+                    <span class="sheet-eyebrow">Współpraca</span>
+                    <h2 class="sheet-title" id="sheet-title">Porozmawiajmy o Twoim projekcie</h2>
+                    <p class="sheet-subtitle">Opisz krótko, czego potrzebujesz. Odpowiadam w ciągu 24 godzin roboczych.</p>
+                </header>
+
+                <!-- FORMULARZ TALLY:
+                     <iframe data-tally-src="https://tally.so/embed/TWOJE_ID?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+                             loading="lazy" width="100%" height="400" title="Formularz współpracy"></iframe>
+                     Skrypt https://tally.so/widgets/embed.js (z kodu Tally) wklej na końcu strony, jeśli używasz dynamicHeight. -->
+                <div class="sheet-form-slot" id="tally-slot">
+                    <iframe data-tally-src="https://tally.so/embed/NqoypG?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="100" frameborder="0" marginheight="0" marginwidth="0" title="Współpraca"></iframe>
+<script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){try{/^https?:$/.test(new URL(e.dataset.tallySrc,d.baseURI).protocol)&&(e.src=e.dataset.tallySrc)}catch(r){}}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
+                </div>
+
+                <!-- TEKST POD FORMULARZEM -->
+                <p class="sheet-legal">
+                    Wysyłając formularz, potwierdzasz zapoznanie się z
+                    <a href="privacy-policy-pl.html" target="_blank" rel="noopener">Polityką prywatności</a>
+                    oraz wyrażasz zgodę na przetwarzanie danych osobowych zgodnie z RODO w celu udzielenia odpowiedzi na Twoje zapytanie.
+                </p>
+
+            </div>
+        </div>
+    </div>
 
     <script>
         lucide.createIcons();
@@ -3542,6 +3750,93 @@ body.has-lang-banner { --banner-off: var(--banner-h, 40px); }
         document.querySelectorAll('.mobile-mega-group a').forEach(a => {
             a.addEventListener('click', closeMobileMenu);
         });
+
+        // ── Bottom sheet: formularz współpracy ────────────────────────────────
+        (function () {
+            const sheet = document.getElementById('contact-sheet');
+            const overlay = document.getElementById('contact-overlay');
+            const closeBtn = document.getElementById('sheet-close');
+            const dragZone = document.getElementById('sheet-drag-zone');
+            const slot = document.getElementById('tally-slot');
+            if (!sheet || !overlay) return;
+
+            let lastFocus = null;
+
+            function loadTally() {
+                // Leniwe ładowanie: iframe z data-tally-src dostaje src dopiero po pierwszym otwarciu
+                slot.querySelectorAll('iframe[data-tally-src]:not([src])').forEach(f => {
+                    f.src = f.dataset.tallySrc;
+                });
+                if (window.Tally && typeof Tally.loadEmbeds === 'function') Tally.loadEmbeds();
+            }
+
+            function openSheet() {
+                lastFocus = document.activeElement;
+                if (typeof closeMobileMenu === 'function') closeMobileMenu();
+                if (typeof closeAllMega === 'function') closeAllMega();
+                loadTally();
+                sheet.style.transform = '';
+                sheet.classList.add('open');
+                overlay.classList.add('open');
+                sheet.setAttribute('aria-hidden', 'false');
+                document.documentElement.classList.add('sheet-open');
+                setTimeout(() => closeBtn.focus({ preventScroll: true }), 50);
+            }
+
+            function closeSheet() {
+                sheet.classList.remove('open');
+                overlay.classList.remove('open');
+                sheet.style.transform = '';
+                sheet.setAttribute('aria-hidden', 'true');
+                document.documentElement.classList.remove('sheet-open');
+                if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+            }
+
+            // Przyciski „Współpraca” (desktop + menu mobilne)
+            document.querySelectorAll('.btn-cta, .mobile-sales-wrapper .btn-sales, [data-open-contact]').forEach(btn => {
+                btn.addEventListener('click', (e) => { e.preventDefault(); openSheet(); });
+            });
+
+            closeBtn.addEventListener('click', closeSheet);
+            overlay.addEventListener('click', closeSheet);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet();
+            });
+
+            // Przeciągnięcie uchwytu w dół zamyka arkusz
+            let startY = null, dy = 0;
+            dragZone.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('.sheet-close')) return;
+                startY = e.clientY; dy = 0;
+                sheet.classList.add('dragging');
+                dragZone.setPointerCapture(e.pointerId);
+            });
+            dragZone.addEventListener('pointermove', (e) => {
+                if (startY === null) return;
+                dy = Math.max(0, e.clientY - startY);
+                sheet.style.transform = `translateY(${dy}px)`;
+            });
+            const endDrag = () => {
+                if (startY === null) return;
+                startY = null;
+                sheet.classList.remove('dragging');
+                if (dy > 120) closeSheet(); else sheet.style.transform = '';
+            };
+            dragZone.addEventListener('pointerup', endDrag);
+            dragZone.addEventListener('pointercancel', endDrag);
+
+            // Prosta pułapka fokusu (Tab nie ucieka za arkusz)
+            sheet.addEventListener('keydown', (e) => {
+                if (e.key !== 'Tab') return;
+                const f = sheet.querySelectorAll('a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])');
+                if (!f.length) return;
+                const first = f[0], last = f[f.length - 1];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            });
+
+            lucide.createIcons();
+        })();
     </script>
 </body>
 </html>
